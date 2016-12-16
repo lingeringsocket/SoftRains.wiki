@@ -1,8 +1,15 @@
-On Raspberry Pi 3, tested on 2016-11-25-raspbian-jessie-lite via ssh headless.
+On Raspberry Pi 3, tested on 2016-11-25-raspbian-jessie-lite via ssh headless.  Prerequisites:
 
     sudo apt-get install sox libsox-fmt-all oracle-java8-jdk mplayer
 
 On Ubuntu, get [Oracle JDK 8](http://www.webupd8.org/2012/09/install-oracle-java-8-in-ubuntu-via-ppa.html) via additional repository instead.
+
+Also install [sbt](http://www.scala-sbt.org/0.13/docs/Installing-sbt-on-Linux.html)
+
+Configure by creating SoftRains/intercom/src/main/resources/application.conf, then build and run:
+
+    cd SoftRains
+    sbt intercom/run
 
 If using a Bluetooth speaker:
 
@@ -10,6 +17,8 @@ If using a Bluetooth speaker:
     pulseaudio --start
     bluetoothctl      # blahblah, pair, connect
     pactl set-default-sink bluez_sink.XX_XX_XX_XX_XX_XX  ## (or use pavucontrol via ssh -Y)
+
+If things don't go well, tail /var/log/syslog.
 
 Otherwise just use alsamixer to configure audio input/output.
 
