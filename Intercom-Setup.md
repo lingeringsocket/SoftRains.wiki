@@ -11,14 +11,9 @@ Configure by creating SoftRains/intercom/src/main/resources/application.conf, th
     cd SoftRains
     sbt intercom/run
 
-If using a Bluetooth speaker:
+If using a Bluetooth speaker, [set up pulseaudio to run as system](https://github.com/davidedg/NAS-mod-config/blob/master/bt-sound/bt-sound-Bluez5_PulseAudio5.txt), and then
 
-    sudo apt-get install pulseaudio-module-bluetooth pavucontrol
-    pulseaudio --start
-    bluetoothctl      # blahblah, pair, connect
     pactl set-default-sink bluez_sink.XX_XX_XX_XX_XX_XX  ## (or use pavucontrol via ssh -Y)
-
-If things don't go well, tail /var/log/syslog.
 
 Otherwise just use alsamixer to configure audio input/output.
 
