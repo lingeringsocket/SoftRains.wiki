@@ -1,2 +1,2 @@
-* [[Central Setup]]
+* [[Kiosk Setup]]
 * [[Intercom Setup]]
